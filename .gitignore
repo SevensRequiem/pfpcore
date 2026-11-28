@@ -1,6 +1,7 @@
 *
 !/.gitignore
 !/index.html
+!/README.md
 !/pfpcore.css
 !/js/
 !/js/**/
