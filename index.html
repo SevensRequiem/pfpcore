@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; media-src blob:; connect-src 'none'">
+<title>pfpcore</title>
+<link rel="preload" href="pfpcore.css" as="style">
+<link rel="stylesheet" href="pfpcore.css">
+<script src="pfpcore.js" defer></script>
+</head>
+<body>
+<header id="bar">
+  <h1 id="logo" data-text="pfpcore">pfpcore</h1>
+  <span class="tag">✦ webgl → png ✦</span>
+  <div class="group">
+    <label>size <select id="size"></select></label>
+    <button id="ring-toggle" title="circle crop preview">◯ crop</button>
+  </div>
+  <div class="group">
+    <button id="play" title="animate (space)">▶</button>
+    <input type="range" id="time" min="0" max="2" step="0.01" value="0" title="time">
+  </div>
+  <div class="group">
+    <button id="undo" title="undo (ctrl+z)">↶</button>
+    <button id="redo" title="redo (ctrl+shift+z)">↷</button>
+  </div>
+  <div class="group">
+    <button id="save" title="save project file">save</button>
+    <button id="load" title="load project file">load</button>
+  </div>
+  <div class="group export">
+    <button id="png" title="export still">png</button>
+    <button id="apng" title="export 2s animated png">apng</button>
+    <button id="webm" title="record 4s video">webm</button>
+  </div>
+</header>
+<main>
+  <section id="left" class="win">
+    <h2><span>layers</span></h2>
+    <div class="tools">
+      <button id="add-img">+ img</button>
+      <button id="add-text">+ text</button>
+      <button id="add-adjust" title="effects on everything below">+ adjust</button>
+      <select id="add-shape"><option value="">+ shape…</option></select>
+      <select id="add-gen"><option value="">+ generator…</option></select>
+    </div>
+    <ol id="layers"></ol>
+    <div class="tools">
+      <button id="up" title="raise">▲</button>
+      <button id="down" title="lower">▼</button>
+      <button id="dup">dup</button>
+      <button id="del">del</button>
+    </div>
+    <h2><span>properties</span></h2>
+    <div id="props"></div>
+  </section>
+  <section id="stage">
+    <div id="toolbar">
+      <div class="group" id="tools"></div>
+      <div class="group" id="brush">
+        <input type="color" id="brush-color" title="brush colour">
+        <label>size <input type="range" id="brush-size" min="2" max="400" step="1"></label>
+        <label>hard <input type="range" id="brush-hard" min="0" max="1" step="0.01"></label>
+        <label>flow <input type="range" id="brush-flow" min="0.02" max="1" step="0.01"></label>
+        <label title="wand tolerance">tol <input type="range" id="brush-tol" min="0" max="1" step="0.01"></label>
+        <select id="brush-tip" title="brush and eraser tip"></select>
+      </div>
+      <select id="fx-brush" title="paint any effect on by hand"><option value="">paint an effect…</option></select>
+      <button id="help-open" title="keybinds (?)">? keys</button>
+    </div>
+    <div id="frame">
+      <canvas id="gl" width="1024" height="1024"></canvas>
+      <div id="ring" hidden></div>
+      <canvas id="giz"></canvas>
+    </div>
+    <p id="hint">drop / paste images · click to select · drag handles to resize · wheel to scale · shift+wheel to rotate · ? for keys</p>
+  </section>
+  <section id="right" class="win">
+    <h2><span>fx</span><em id="fx-target"></em></h2>
+    <div class="tools">
+      <select id="fx-add"><option value="">+ effect…</option></select>
+      <select id="preset"><option value="">+ preset…</option></select>
+      <button id="chaos" title="new adjust layer with random effects">⚄ chaos</button>
+    </div>
+    <div id="fx"></div>
+  </section>
+</main>
+<footer><span id="status">ready</span><span class="stars">☆ ✦ ☆ ✦ ☆</span></footer>
+<dialog id="help" class="win">
+  <h2><span>keys</span></h2>
+  <dl id="keys"></dl>
+  <button id="help-close">close</button>
+</dialog>
+<input type="file" id="file-img" accept="image/*" multiple hidden>
+<input type="file" id="file-proj" accept=".json,application/json" hidden>
+</body>
+</html>
