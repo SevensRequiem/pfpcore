@@ -5,16 +5,16 @@
 }
 
 :root {
-  --bg-void: #07060b;
-  --bg-panel: rgba(18, 14, 28, 0.82);
-  --bg-inset: rgba(6, 4, 12, 0.7);
-  --line: #3a2a5c;
-  --line-hot: #6a4aa8;
-  --fg: #d9d0ee;
-  --fg-dim: #8a7fa6;
-  --accent-purple: #b48cff;
+  --bg-void: #05080c;
+  --bg-panel: rgba(11, 17, 25, 0.82);
+  --bg-inset: rgba(4, 8, 13, 0.7);
+  --line: #243749;
+  --line-hot: #4a7c9e;
+  --fg: #d2dde7;
+  --fg-dim: #7a8c9c;
+  --accent-purple: #9a8ed6;
   --accent-cyan: #57cbde;
-  --accent-pink: #ff6b9d;
+  --accent-chrome: #b9c8d6;
   --ease: 0.3s ease;
 }
 
@@ -36,15 +36,15 @@ body {
   color: var(--fg);
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(circle at 20% 10%, rgba(180, 140, 255, 0.12), transparent 40%),
-    radial-gradient(circle at 85% 90%, rgba(255, 107, 157, 0.1), transparent 45%),
-    radial-gradient(rgba(180, 140, 255, 0.18) 1px, transparent 1px);
+    radial-gradient(circle at 20% 10%, rgba(87, 203, 222, 0.1), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(154, 142, 214, 0.1), transparent 45%),
+    radial-gradient(rgba(185, 200, 214, 0.16) 1px, transparent 1px);
   background-size: auto, auto, 14px 14px;
   overflow: hidden;
 }
 
 ::selection {
-  background: var(--accent-pink);
+  background: var(--accent-cyan);
   color: var(--bg-void);
 }
 
@@ -55,7 +55,7 @@ body {
   gap: 8px 14px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(180, 140, 255, 0.16), transparent 50%, rgba(87, 203, 222, 0.1));
+  background: linear-gradient(90deg, rgba(87, 203, 222, 0.16), transparent 50%, rgba(154, 142, 214, 0.1));
 }
 
 #logo {
@@ -64,7 +64,7 @@ body {
   font-weight: normal;
   letter-spacing: 2px;
   color: var(--fg);
-  text-shadow: 2px 0 var(--accent-pink), -2px 0 var(--accent-cyan);
+  text-shadow: 2px 0 var(--accent-purple), -2px 0 var(--accent-cyan);
 }
 
 #logo::after {
@@ -86,7 +86,7 @@ body {
 }
 
 .tag {
-  color: var(--accent-pink);
+  color: var(--accent-chrome);
   margin-right: auto;
 }
 
@@ -121,9 +121,9 @@ button {
 
 button:hover {
   transform: translateY(-2px);
-  color: var(--accent-pink);
-  border-color: var(--accent-pink);
-  box-shadow: 0 3px 0 rgba(255, 107, 157, 0.25);
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 3px 0 rgba(87, 203, 222, 0.25);
 }
 
 button.on {
@@ -142,7 +142,7 @@ textarea:focus {
 
 option,
 optgroup {
-  background: #120e1c;
+  background: #0b1119;
   color: var(--fg);
 }
 
@@ -170,7 +170,7 @@ main {
   padding: 0 8px 8px;
   background: var(--bg-panel);
   border: 1px solid var(--line);
-  box-shadow: 4px 4px 0 rgba(180, 140, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  box-shadow: 4px 4px 0 rgba(87, 203, 222, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(10px);
   scrollbar-width: thin;
   scrollbar-color: var(--line-hot) transparent;
@@ -190,8 +190,8 @@ main {
   letter-spacing: 2px;
   color: var(--bg-void);
   background:
-    repeating-linear-gradient(90deg, transparent 0 3px, rgba(7, 6, 11, 0.25) 3px 4px),
-    linear-gradient(90deg, var(--accent-purple), var(--accent-pink) 70%, #2a1840);
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(5, 8, 12, 0.25) 3px 4px),
+    linear-gradient(90deg, var(--accent-cyan), var(--accent-chrome) 70%, #1a2a3a);
 }
 
 .win h2 span::before {
@@ -200,7 +200,7 @@ main {
 
 .win h2 em {
   font-style: normal;
-  color: #2a1040;
+  color: #12293a;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -239,12 +239,12 @@ main {
 }
 
 .layer:hover {
-  background: rgba(180, 140, 255, 0.1);
+  background: rgba(87, 203, 222, 0.08);
 }
 
 .layer.sel {
-  background: rgba(255, 107, 157, 0.14);
-  border-left-color: var(--accent-pink);
+  background: rgba(87, 203, 222, 0.14);
+  border-left-color: var(--accent-cyan);
 }
 
 .layer.off .name {
@@ -271,7 +271,7 @@ main {
 }
 
 .layer .count {
-  color: var(--accent-pink);
+  color: var(--accent-chrome);
   font-size: 10px;
 }
 
@@ -345,14 +345,14 @@ input[type="range"]::-webkit-slider-thumb {
   width: 8px;
   height: 14px;
   margin-top: -6px;
-  background: var(--accent-pink);
+  background: var(--accent-chrome);
   border: 1px solid var(--bg-void);
 }
 
 input[type="range"]::-moz-range-thumb {
   width: 8px;
   height: 14px;
-  background: var(--accent-pink);
+  background: var(--accent-chrome);
   border: 1px solid var(--bg-void);
   border-radius: 0;
 }
@@ -367,7 +367,7 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:checked {
-  background: var(--accent-pink);
+  background: var(--accent-cyan);
   box-shadow: inset 0 0 0 2px var(--bg-void);
 }
 
@@ -446,15 +446,15 @@ input[type="color"] {
   max-height: calc(100% - 100px);
   max-width: 100%;
   border: 1px solid var(--line-hot);
-  box-shadow: 6px 6px 0 rgba(255, 107, 157, 0.18), -6px -6px 0 rgba(87, 203, 222, 0.12);
-  background-color: #1a1626;
-  background-image: repeating-conic-gradient(#241f33 0 25%, transparent 0 50%);
+  box-shadow: 6px 6px 0 rgba(154, 142, 214, 0.18), -6px -6px 0 rgba(87, 203, 222, 0.12);
+  background-color: #121a24;
+  background-image: repeating-conic-gradient(#1b2531 0 25%, transparent 0 50%);
   background-size: 16px 16px;
 }
 
 #frame.drag {
-  border-color: var(--accent-pink);
-  box-shadow: 0 0 0 3px var(--accent-pink);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px var(--accent-cyan);
 }
 
 #gl {
@@ -469,7 +469,7 @@ input[type="color"] {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle closest-side, transparent 99.4%, rgba(7, 6, 11, 0.82) 100%);
+  background: radial-gradient(circle closest-side, transparent 99.4%, rgba(5, 8, 12, 0.82) 100%);
 }
 
 #hint {
@@ -489,7 +489,7 @@ footer {
 }
 
 .stars {
-  color: var(--accent-pink);
+  color: var(--accent-purple);
   animation: blink 1.4s steps(2) infinite;
 }
 
@@ -640,7 +640,7 @@ footer {
 
 #props h3::before {
   content: "☆ ";
-  color: var(--accent-pink);
+  color: var(--accent-purple);
 }
 
 #help {
@@ -651,7 +651,7 @@ footer {
 }
 
 #help::backdrop {
-  background: rgba(7, 6, 11, 0.7);
+  background: rgba(5, 8, 12, 0.7);
   backdrop-filter: blur(3px);
 }
 
@@ -663,7 +663,7 @@ footer {
 }
 
 #keys dt {
-  color: var(--accent-pink);
+  color: var(--accent-chrome);
   white-space: nowrap;
 }
 
