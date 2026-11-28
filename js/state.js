@@ -1,7 +1,7 @@
 'use strict';
 
 const state = { size: 1024, time: 0, playing: false, sel: null, layers: [], magnets: [] };
-const brush = { color: '#57cbde', size: 60, hard: 0.5, flow: 1, tol: 0.2, tip: 0 };
+const brush = { color: '#57cbde', size: 60, hard: 0.5, flow: 1, tol: 0.2, tip: 0, smooth: 0, strength: 1, soft: 0.4, feather: 0, match: 0, sample: 0 };
 const paint = { cv: document.createElement('canvas'), id: null, dirty: false };
 paint.ctx = paint.cv.getContext('2d');
 const giz = $('#giz');

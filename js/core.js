@@ -103,7 +103,7 @@ void main(){
 };
 
 const BLENDS = ['normal', 'multiply', 'screen', 'overlay', 'add', 'subtract', 'difference', 'exclusion', 'lighten', 'darken', 'dodge', 'burn', 'hard light', 'xor', 'hue', 'luminosity'];
-const FONTS = ['Impact', 'Comic Sans MS', 'Times New Roman', 'Courier New', 'Arial Black', 'Georgia', 'Departure Mono', 'MS Gothic', 'serif', 'sans-serif', 'monospace', 'cursive', 'fantasy'];
+const FONTS = ['Impact', 'Comic Sans MS', 'Times New Roman', 'Courier New', 'Arial Black', 'Georgia', 'MS Gothic', 'serif', 'sans-serif', 'monospace', 'cursive', 'fantasy'];
 const SIZES = [256, 512, 1024, 2048];
 const GLYPH = { image: '▣', text: 'T', shape: '◆', gen: '░', adjust: '◈' };
 const SHAPES = ['rect', 'ellipse', 'polygon', 'star', 'heart', 'cross'];

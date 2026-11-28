@@ -111,10 +111,19 @@ function moveDrag(e) {
 }
 
 function pick([u, v]) {
-  const px = new Uint8Array(4);
+  const r = brush.sample;
+  const n = 2 * r + 1;
+  const px = new Uint8Array(n * n * 4);
   gl.bindFramebuffer(gl.FRAMEBUFFER, lastAcc.fbo);
-  gl.readPixels(clamp(Math.floor(u * tsize), 0, tsize - 1), clamp(Math.floor(v * tsize), 0, tsize - 1), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
-  brush.color = '#' + [...px.subarray(0, 3)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  gl.readPixels(clamp(Math.floor(u * tsize) - r, 0, tsize - n), clamp(Math.floor(v * tsize) - r, 0, tsize - n), n, n, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let wsum = 0;
+  for (let i = 3; i < px.length; i += 4) wsum += px[i];
+  const avg = [0, 1, 2].map((c) => {
+    let s = 0;
+    for (let i = c; i < px.length; i += 4) s += wsum ? px[i] * px[i + 3 - c] : px[i];
+    return Math.round(wsum ? s / wsum : s / (n * n));
+  });
+  brush.color = '#' + avg.map((x) => x.toString(16).padStart(2, '0')).join('');
   $('#brush-color').value = brush.color;
   say(`picked ${brush.color}`);
 }

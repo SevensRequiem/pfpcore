@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; media-src blob:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'none'; media-src blob:; connect-src 'none'">
 <title>pfpcore</title>
 <link rel="preload" href="pfpcore.css" as="style">
 <link rel="stylesheet" href="pfpcore.css">
@@ -80,12 +80,18 @@
     <div id="toolbar">
       <div class="group" id="tools"></div>
       <div class="group" id="brush">
-        <input type="color" id="brush-color" title="brush colour">
-        <label>size <input type="range" id="brush-size" min="2" max="400" step="1"></label>
-        <label>hard <input type="range" id="brush-hard" min="0" max="1" step="0.01"></label>
-        <label>flow <input type="range" id="brush-flow" min="0.02" max="1" step="0.01"></label>
-        <label title="wand tolerance">tol <input type="range" id="brush-tol" min="0" max="1" step="0.01"></label>
-        <select id="brush-tip" title="brush and eraser tip"></select>
+        <input type="color" id="brush-color" title="brush colour" data-tools="brush">
+        <label data-tools="brush erase mask">size <input type="range" id="brush-size" min="2" max="400" step="1"></label>
+        <label data-tools="brush erase mask">hard <input type="range" id="brush-hard" min="0" max="1" step="0.01"></label>
+        <label data-tools="brush erase mask">flow <input type="range" id="brush-flow" min="0.02" max="1" step="0.01"></label>
+        <label data-tools="brush erase mask" title="trail behind the pointer to steady the line">smooth <input type="range" id="brush-smooth" min="0" max="1" step="0.01"></label>
+        <select id="brush-tip" title="brush and eraser tip" data-tools="brush erase mask"></select>
+        <label data-tools="wand" title="wand tolerance">tol <input type="range" id="brush-tol" min="0" max="1" step="0.01"></label>
+        <label data-tools="wand" title="how much alpha the wand removes">cut <input type="range" id="brush-strength" min="0" max="1" step="0.01"></label>
+        <label data-tools="wand" title="width of the partial cut beyond the tolerance">soft <input type="range" id="brush-soft" min="0" max="1" step="0.01"></label>
+        <label data-tools="wand" title="blur the cut edge, px at 1024">feather <input type="range" id="brush-feather" min="0" max="32" step="1"></label>
+        <select id="brush-match" title="wand match, shift-click flips it" data-tools="wand"><option value="0">connected</option><option value="1">everywhere</option></select>
+        <select id="brush-sample" title="pixels averaged by pick" data-tools="pick"><option value="0">1x1</option><option value="1">3x3</option><option value="2">5x5</option></select>
       </div>
       <select id="fx-brush" title="paint any effect on by hand"><option value="">paint an effect…</option></select>
       <button id="help-open" title="keybinds (?)">? keys</button>

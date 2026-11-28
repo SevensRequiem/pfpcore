@@ -6,7 +6,7 @@ canvas.addEventListener('pointerdown', (e) => {
   if (tool === 'pick') pick(uvOf(e));
   else if (tool === 'wand') wand(uvOf(e), e.shiftKey).catch(() => say('the wand could not read this layer'));
   else if (PAINT.includes(tool)) {
-    beginStroke(uvOf(e)).catch(() => {
+    beginStroke(uvOf(e), e.timeStamp).catch(() => {
       stroke = null;
       say('could not paint on this layer');
     });
@@ -16,12 +16,14 @@ canvas.addEventListener('pointermove', (e) => {
   ptr = uvOf(e);
   gdirty = true;
   if (stroke) {
-    stroke.pts.push(ptr);
+    stroke.raw = ptr;
+    stroke.pts.push([ptr[0], ptr[1], e.timeStamp]);
     drain(stroke);
   } else if (drag) moveDrag(e);
 });
 function endPointer() {
   if (stroke) {
+    if (brush.smooth && stroke.raw) stroke.pts.push(stroke.raw);
     stroke.done = true;
     drain(stroke);
   }
@@ -167,7 +169,7 @@ bind('ctrl+s', 'save project', () => $('#save').click());
 bind('ctrl+e', 'export png', exportPng);
 bind('escape', 'back to the move tool', () => setTool('move'));
 bind('?', 'this list', () => $('#help').showModal());
-$('#keys').append(h('dt', { textContent: 'shift' }), h('dd', { textContent: 'while resizing keeps proportions, while rotating snaps to 15°, on a magnet removes it, with the wand cuts that colour everywhere' }));
+$('#keys').append(h('dt', { textContent: 'shift' }), h('dd', { textContent: 'while resizing keeps proportions, while rotating snaps to 15°, on a magnet removes it, with the wand flips connected / everywhere' }));
 
 addEventListener('keydown', (e) => {
   const k = e.key === ' ' ? 'space' : e.key.toLowerCase();

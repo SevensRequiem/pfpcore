@@ -85,6 +85,8 @@ function setTool(t) {
   tool = t;
   for (const b of $('#tools').children) b.classList.toggle('on', b.dataset.tool === t);
   canvas.classList.toggle('paint', t !== 'move' && t !== 'zone');
+  for (const el of $('#brush').querySelectorAll('[data-tools]')) el.hidden = !el.dataset.tools.split(' ').includes(t);
+  $('#brush').hidden = !$('#brush').querySelector('[data-tools]:not([hidden])');
   gdirty = true;
 }
 
@@ -201,7 +203,7 @@ $('#file-img').onchange = (e) => { importImages([...e.target.files]); e.target.v
 $('#file-proj').onchange = (e) => { if (e.target.files[0]) loadProject(e.target.files[0]); e.target.value = ''; };
 
 TIPS.forEach((s, i) => $('#brush-tip').append(h('option', { value: i, textContent: s })));
-for (const k of ['color', 'size', 'hard', 'flow', 'tol', 'tip']) {
+for (const k of ['color', 'size', 'hard', 'flow', 'smooth', 'tol', 'strength', 'soft', 'feather', 'match', 'sample', 'tip']) {
   const el = $(`#brush-${k}`);
   el.value = brush[k];
   el.oninput = () => {
